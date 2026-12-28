@@ -1,0 +1,6 @@
+{
+  "name": "CampusMail – Smart College Email Manager",
+  "description": "AI-powered college email management system that prioritizes academic, placement, and administrative emails, extracts deadlines, and sends smart reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

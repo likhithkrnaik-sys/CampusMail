@@ -1,0 +1,773 @@
+import { CampusEmail } from '../types/email';
+
+/**
+ * 22 Realistic College Emails covering all 10 required academic, placement, internship,
+ * examination, assignment, fee, club, event, survey, and general announcement categories.
+ * Grounded around December 8, 2026 so countdowns, upcoming deadlines, overdue tasks, and
+ * 24h / 12h / 1h smart reminders are immediately demonstrable.
+ */
+export const DEMO_COLLEGE_EMAILS: CampusEmail[] = [
+  {
+    id: 'email_exam_01',
+    ownerId: 'demo_user',
+    senderName: 'Office of the Controller of Examinations',
+    sender: 'coe@university.edu',
+    subject: 'MANDATORY: End-Semester Examination Registration Closes 12 December',
+    preview: 'Final reminder to submit your Winter Semester exam registration form and download hall ticket.',
+    body: `Dear Student,
+
+This is an official notice from the Office of the Controller of Examinations. Online registration for the Winter End-Semester Examinations (Dec 2026 – Jan 2027) will strictly close on 12 December 2026 at 11:59 PM.
+
+All B.Tech and M.Tech students must:
+1. Verify their registered course codes on the Examination Portal.
+2. Confirm backlog papers (if any).
+3. Download the provisional Hall Ticket PDF after submission.
+
+No late requests will be entertained after the portal closes on 12 December.
+
+Regards,
+Dr. R. Subramanian
+Controller of Examinations`,
+    receivedAt: '2026-12-08T14:30:00Z',
+    priority: 'URGENT',
+    category: 'EXAMINATIONS',
+    summary: 'End-semester examination registration closes on 12 December at 11:59 PM.',
+    reason: 'Contains a hard examination registration closure deadline required to obtain your hall ticket.',
+    requiredAction: 'Verify course codes and complete exam registration on the Examination Portal.',
+    deadline: '2026-12-12T23:59:00',
+    deadlineTask: 'End-Semester Examination Registration',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.98,
+    userCorrected: false,
+    isRead: false,
+    isPinned: true,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: true,
+    reminder1h: true,
+  },
+  {
+    id: 'email_place_02',
+    ownerId: 'demo_user',
+    senderName: 'Career Development & Placement Cell',
+    sender: 'placements@university.edu',
+    subject: 'URGENT: CloudScale Systems Campus Recruitment – Confirm Interview Slot by 11 December 10:00 AM',
+    preview: 'You have been shortlisted for Round 2 Technical Interviews for the SWE New Grad role (CTC 28 LPA).',
+    body: `Dear Candidate,
+
+Congratulations! Based on your coding assessment score, you have been shortlisted for the CloudScale Systems On-Campus Recruitment Drive for the Software Engineer (2027 Batch) role.
+
+Immediate Action Required:
+Please select and lock your Round 2 Technical Interview time slot on the Placement Portal before 11 December 2026 at 10:00 AM. Unconfirmed slots will be reallocated to waitlisted candidates.
+
+Keep your updated resume, college ID card, and semester grade sheets ready.
+
+Best wishes,
+Prof. Ananya Mehta
+Training & Placement Officer`,
+    receivedAt: '2026-11-18T18:15:00Z',
+    priority: 'URGENT',
+    category: 'PLACEMENT',
+    summary: 'Shortlisted for CloudScale Systems Round 2 interview; slot confirmation closes Dec 11 at 10:00 AM.',
+    reason: 'Received last month (Nov 18), but its placement interview slot confirmation deadline is tomorrow (Dec 11 at 10:00 AM).',
+    requiredAction: 'Select and confirm Round 2 interview slot on the Placement Portal.',
+    deadline: '2026-12-11T10:00:00',
+    deadlineTask: 'Confirm CloudScale Systems Interview Slot',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.99,
+    userCorrected: false,
+    isRead: false,
+    isPinned: true,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: true,
+    reminder1h: true,
+  },
+  {
+    id: 'email_intern_03',
+    ownerId: 'demo_user',
+    senderName: 'Internship & Industry Relations Office',
+    sender: 'internships@university.edu',
+    subject: 'Summer 2027 Research & Engineering Internship Registration Closes 15 December',
+    preview: 'Applications open for verified 8-week summer internships with partner R&D labs and tech firms.',
+    body: `Hello Students,
+
+The centralized application window for Summer 2027 Credit-Bearing Internships is now open for 3rd-year undergraduate students.
+
+Key Details:
+- Partner Organizations: NVIDIA Research India, Adobe Systems, ISRO NRSC, and Bosch AI Center.
+- Application Deadline: 15 December 2026, 11:59 PM.
+- Required Documents: 1-page CV, Faculty NOC form, and unofficial transcript.
+
+Ensure you complete the registration form before 15 December.
+
+Sincerely,
+Industry Relations Cell`,
+    receivedAt: '2026-11-14T11:20:00Z',
+    priority: 'URGENT',
+    category: 'INTERNSHIP',
+    summary: 'Summer 2027 internship registration closes on 15 December at 11:59 PM.',
+    reason: 'Sent last month (Nov 14) with a firm registration deadline closing on 15 December.',
+    requiredAction: 'Upload 1-page CV, Faculty NOC, and transcript on the Internship Portal.',
+    deadline: '2026-12-15T23:59:00',
+    deadlineTask: 'Summer 2027 Internship Registration',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.96,
+    userCorrected: false,
+    isRead: false,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: true,
+    reminder1h: false,
+  },
+  {
+    id: 'email_assign_04',
+    ownerId: 'demo_user',
+    senderName: 'Prof. Vikramaditya Rao (CS-402 Distributed Systems)',
+    sender: 'v.rao@cs.university.edu',
+    subject: 'CS-402 Final Lab Project & Raft Consensus Report Submission – Due 20 December',
+    preview: 'Submit your GitHub repository release tag and 6-page IEEE format benchmark report on Canvas.',
+    body: `Hi class,
+
+Please note that the final submission deadline for the CS-402 Distributed Systems Lab Project (Raft Leader Election & Log Replication) is 20 December 2026 at 11:59 PM.
+
+Deliverables on Canvas:
+1. Tagged GitHub commit hash with passing fault-tolerance test suite.
+2. 6-page architecture and latency evaluation report (PDF).
+3. 3-minute demo screen recording link.
+
+This project accounts for 25% of your final course grade.
+
+— Prof. V. Rao`,
+    receivedAt: '2026-12-08T09:05:00Z',
+    priority: 'IMPORTANT',
+    category: 'ASSIGNMENTS',
+    summary: 'CS-402 Distributed Systems final project and report submission deadline is 20 December.',
+    reason: 'Major graded course assignment worth 25% of final grade with an explicit submission date.',
+    requiredAction: 'Submit GitHub tag, 6-page PDF report, and demo link on Canvas.',
+    deadline: '2026-12-20T23:59:00',
+    deadlineTask: 'CS-402 Distributed Systems Final Assignment',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.95,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_fee_05',
+    ownerId: 'demo_user',
+    senderName: 'Student Accounts & Finance Section',
+    sender: 'accounts@university.edu',
+    subject: 'FINAL NOTICE: Spring 2027 Tuition & Hostel Fee Payment Due Tonight (9 Dec, 5:00 PM)',
+    preview: 'Avoid late fee penalty of Rs. 2,500 and academic registration hold by clearing dues before 5 PM.',
+    body: `Dear Student,
+
+Our records indicate that your Spring 2027 Semester Tuition & Hostel Fee installment is still pending. The fee payment window without late penalty closes on 9 December 2026 at 5:00 PM.
+
+Failure to clear dues before the deadline will result in an automatic registration hold for Spring 2027 courses and a late surcharge.
+
+Pay online via the ERP Finance Portal using NetBanking or UPI and save the payment receipt.
+
+Student Accounts Section`,
+    receivedAt: '2026-12-08T16:40:00Z',
+    priority: 'URGENT',
+    category: 'FEES_AND_ADMIN',
+    summary: 'Spring 2027 tuition and hostel fee payment closes on 9 December at 5:00 PM.',
+    reason: 'Urgent financial deadline within 24 hours that triggers a late fee penalty and registration hold.',
+    requiredAction: 'Complete tuition and hostel fee payment via ERP Finance Portal.',
+    deadline: '2026-12-09T17:00:00',
+    deadlineTask: 'Spring 2027 Tuition & Hostel Fee Payment',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.97,
+    userCorrected: false,
+    isRead: false,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: true,
+    reminder1h: true,
+  },
+  {
+    id: 'email_assign_overdue_06',
+    ownerId: 'demo_user',
+    senderName: 'Dr. Kavita Nair (CS-405 Machine Learning)',
+    sender: 'k.nair@cs.university.edu',
+    subject: 'OVERDUE: Problem Set 4 – Transformer Attention & Ablation Study (Due 6 Dec)',
+    preview: 'Grace window closing soon for students who have not yet uploaded their Jupyter notebook.',
+    body: `Dear Students,
+
+Problem Set 4 (Transformer Multi-Head Attention Implementation) was due on 6 December 2026 at 11:59 PM. If you have not yet uploaded your .ipynb notebook and model weights report, please submit immediately with a 10% late deduction before the grading script runs.
+
+Regards,
+Dr. Kavita Nair`,
+    receivedAt: '2026-12-06T10:00:00Z',
+    priority: 'URGENT',
+    category: 'ASSIGNMENTS',
+    summary: 'CS-405 Machine Learning Problem Set 4 was due on 6 December and is currently overdue.',
+    reason: 'Overdue academic assignment requiring immediate submission during the grace window.',
+    requiredAction: 'Upload Problem Set 4 Jupyter notebook and report to the LMS immediately.',
+    deadline: '2026-12-06T23:59:00',
+    deadlineTask: 'CS-405 Machine Learning Problem Set 4',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.96,
+    userCorrected: false,
+    isRead: false,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: true,
+    reminder1h: false,
+  },
+  {
+    id: 'email_acad_07',
+    ownerId: 'demo_user',
+    senderName: 'Dean of Academic Affairs',
+    sender: 'dean.academics@university.edu',
+    subject: 'Open Elective Course Allocation & Add/Drop Window for Spring 2027',
+    preview: 'Select your top 3 inter-departmental elective preferences on the Academic ERP by 14 December.',
+    body: `Dear Students,
+
+The preference submission portal for Spring 2027 Open Electives and Minor Specialization courses is now live.
+
+Please rank at least 3 elective choices in order of preference by 14 December 2026 at 6:00 PM. Seat allocation follows a CGPA-weighted preference algorithm.
+
+Office of the Dean (Academics)`,
+    receivedAt: '2026-12-07T15:00:00Z',
+    priority: 'IMPORTANT',
+    category: 'ACADEMIC_NOTICES',
+    summary: 'Spring 2027 Open Elective preference ranking closes on 14 December at 6:00 PM.',
+    reason: 'Important academic course registration notice with a scheduled preference deadline.',
+    requiredAction: 'Rank top 3 Open Elective choices on the Academic ERP portal.',
+    deadline: '2026-12-14T18:00:00',
+    deadlineTask: 'Spring 2027 Open Elective Preference Submission',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.93,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_exam_08',
+    ownerId: 'demo_user',
+    senderName: 'Department of Computer Science & Engineering',
+    sender: 'cse.office@university.edu',
+    subject: 'Practical Lab Viva-Voce Schedule & Seating Arrangement (Tentative Around Dec 17)',
+    preview: 'B.Tech Semester 7 Compiler & Networks lab practical exam slots; confirm your batch date.',
+    body: `Dear 4th Year CSE Students,
+
+The external practical viva-voce for CS-401 (Compiler Design Lab) and CS-403 (Computer Networks Lab) is tentatively scheduled around 17 December 2026 at 9:30 AM in Systems Lab 2.
+
+Please check your batch roll-number mapping attached and confirm with your lab instructor if you have a time conflict.
+
+CSE Department Office`,
+    receivedAt: '2026-12-07T11:45:00Z',
+    priority: 'IMPORTANT',
+    category: 'EXAMINATIONS',
+    summary: 'Practical Lab Viva-Voce tentatively scheduled around 17 December at 9:30 AM.',
+    reason: 'Examination schedule notice with a tentative date that should be manually confirmed.',
+    requiredAction: 'Review batch roll-number mapping and confirm practical exam date.',
+    deadline: '2026-12-17T09:30:00',
+    deadlineTask: 'CSE Practical Lab Viva-Voce (Tentative Date)',
+    deadlineUncertain: true,
+    deadlineConfirmed: false,
+    isCompleted: false,
+    confidence: 0.84,
+    userCorrected: false,
+    isRead: false,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_place_09',
+    ownerId: 'demo_user',
+    senderName: 'Career Development & Placement Cell',
+    sender: 'placements@university.edu',
+    subject: 'FinTech Global Quant & Backend Engineer Recruitment – Register by 11 December',
+    preview: 'Open to CSE, ECE, and Mathematics students with CGPA >= 7.5. Online test on 13 Dec.',
+    body: `Dear Students,
+
+FinTech Global is visiting campus for hiring Quantitative Developers and Backend Engineers (2027 graduating batch).
+
+Eligibility: B.Tech CSE / ECE / MNC with CGPA >= 7.5 and no active backlogs.
+Registration Deadline: 11 December 2026, 4:00 PM.
+Online Assessment Date: 13 December 2026.
+
+Apply via the Placement Portal if interested.
+
+Placement Cell`,
+    receivedAt: '2026-12-07T13:10:00Z',
+    priority: 'IMPORTANT',
+    category: 'PLACEMENT',
+    summary: 'FinTech Global campus drive registration closes on 11 December at 4:00 PM.',
+    reason: 'Placement drive opportunity with an upcoming registration cutoff.',
+    requiredAction: 'Register on the Placement Portal and attach quantitative resume.',
+    deadline: '2026-12-11T16:00:00',
+    deadlineTask: 'FinTech Global Placement Registration',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.94,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: true,
+    reminder1h: false,
+  },
+  {
+    id: 'email_intern_10',
+    ownerId: 'demo_user',
+    senderName: 'MITACS & International Exchange Desk',
+    sender: 'global.office@university.edu',
+    subject: 'International Research Mobility Grant Nominations – Internal Screening Closes 18 Dec',
+    preview: 'Apply for funded summer research fellowships at partner universities in Canada and Germany.',
+    body: `Dear Students,
+
+The Office of International Relations invites applications for the 2027 Funded Undergraduate Research Mobility Grant. Selected students receive round-trip airfare and a monthly living stipend.
+
+Submit your statement of purpose and faculty recommendation letter by 18 December 2026 at 5:00 PM.
+
+Office of International Relations`,
+    receivedAt: '2026-12-06T16:20:00Z',
+    priority: 'IMPORTANT',
+    category: 'INTERNSHIP',
+    summary: 'International research internship grant nomination closes on 18 December.',
+    reason: 'High-value funded international research opportunity with a clear internal deadline.',
+    requiredAction: 'Submit Statement of Purpose and faculty recommendation letter.',
+    deadline: '2026-12-18T17:00:00',
+    deadlineTask: 'International Research Grant Nomination',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.91,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_event_11',
+    ownerId: 'demo_user',
+    senderName: 'HackCampus Organizing Committee',
+    sender: 'hackcampus@university.edu',
+    subject: 'HackCampus 2026: 36-Hour AI & Systems Hackathon Team Registration Closes 16 Dec',
+    preview: 'Form a team of 2–4 builders to compete for $10,000 in prizes and cloud credits.',
+    body: `Hey Builders!
+
+Team registration for HackCampus 2026 (our annual 36-hour flagship hackathon) is open until 16 December 2026 at 11:59 PM.
+
+Tracks include Applied AI, Developer Tools, Climate Tech, and Open Innovation. Free meals, swag, and mentorship from industry engineers included!
+
+Register your team of 2-4 students on the HackCampus portal.`,
+    receivedAt: '2026-12-06T14:00:00Z',
+    priority: 'IMPORTANT',
+    category: 'EVENTS',
+    summary: 'HackCampus 2026 team registration closes on 16 December.',
+    reason: 'Major technical campus event with an upcoming team registration deadline.',
+    requiredAction: 'Register your 2–4 member team on the HackCampus portal.',
+    deadline: '2026-12-16T23:59:00',
+    deadlineTask: 'HackCampus 2026 Team Registration',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.89,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_completed_12',
+    ownerId: 'demo_user',
+    senderName: 'Central Library & Digital Archives',
+    sender: 'library@university.edu',
+    subject: 'Reference Book Return & No-Dues Clearance Before End-Sem Exams (Due 5 Dec)',
+    preview: 'Return borrowed semester reference textbooks or renew online to clear library dues.',
+    body: `Dear Student,
+
+Please return or renew all borrowed reference books issued under the Semester Book Bank scheme by 5 December 2026 at 5:00 PM to ensure smooth No-Dues clearance.
+
+Central Library`,
+    receivedAt: '2026-12-03T10:00:00Z',
+    priority: 'IMPORTANT',
+    category: 'FEES_AND_ADMIN',
+    summary: 'Library reference textbook return for semester clearance (Completed).',
+    reason: 'Administrative clearance requirement prior to end-semester examinations.',
+    requiredAction: 'Return or renew borrowed textbooks at Central Library counter.',
+    deadline: '2026-12-05T17:00:00',
+    deadlineTask: 'Library Textbook Return & Clearance',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: true,
+    confidence: 0.94,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_assign_completed_13',
+    ownerId: 'demo_user',
+    senderName: 'Prof. S. Kulkarni (CS-404 Information Security)',
+    sender: 's.kulkarni@cs.university.edu',
+    subject: 'CS-404 Cryptography & TLS Handshake Lab Quiz Submission (Due 7 Dec)',
+    preview: 'Complete the Wireshark TLS packet analysis quiz on Moodle before midnight.',
+    body: `Hello all,
+
+Remember to submit your Wireshark packet trace analysis for the TLS 1.3 handshake lab on Moodle by 7 December 2026 at 11:59 PM.
+
+Prof. S. Kulkarni`,
+    receivedAt: '2026-12-04T09:15:00Z',
+    priority: 'IMPORTANT',
+    category: 'ASSIGNMENTS',
+    summary: 'CS-404 TLS 1.3 packet analysis lab quiz on Moodle (Completed).',
+    reason: 'Graded lab quiz submission.',
+    requiredAction: 'Submit TLS 1.3 Wireshark trace answers on Moodle.',
+    deadline: '2026-12-07T23:59:00',
+    deadlineTask: 'CS-404 Cryptography Lab Quiz',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: true,
+    confidence: 0.95,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_acad_14',
+    ownerId: 'demo_user',
+    senderName: 'Academic Senate Secretariat',
+    sender: 'senate@university.edu',
+    subject: 'Updated Academic Calendar for Spring 2027 Semester & Holiday List',
+    preview: 'Spring classes commence on 11 January 2027. Attached is the approved schedule of instructional days.',
+    body: `Dear Campus Community,
+
+Please find attached the Senate-approved Academic Calendar for the Spring 2027 Semester.
+- Commencement of Classes: 11 January 2027
+- Mid-Semester Examinations: 1–6 March 2027
+- End-Semester Examinations: 3–12 May 2027
+
+No immediate action is required. Save this calendar for your planning.
+
+Academic Senate Secretariat`,
+    receivedAt: '2026-12-08T07:30:00Z',
+    priority: 'IMPORTANT',
+    category: 'ACADEMIC_NOTICES',
+    summary: 'Published the official Spring 2027 Academic Calendar and examination dates.',
+    reason: 'Important reference academic calendar for semester planning, though no immediate action is due today.',
+    requiredAction: 'Download the Spring 2027 Academic Calendar PDF for reference.',
+    deadline: '',
+    deadlineTask: '',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.92,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_club_15',
+    ownerId: 'demo_user',
+    senderName: 'Campus Robotics & Autonomous Systems Club',
+    sender: 'robotics.club@university.edu',
+    subject: 'Weekly Open Lab Night: ROS2 Navigation Stack & LiDAR Demo This Friday',
+    preview: 'Drop by the Innovation Garage at 6 PM for pizza and hands-on rover debugging.',
+    body: `Hey Robotics Enthusiasts!
+
+Join us this Friday evening at 6:00 PM in the Innovation Garage for an informal hands-on session on ROS2 SLAM and LiDAR point-cloud filtering. Beginners are welcome, and snacks will be served!
+
+See you there,
+Robotics Club Core Team`,
+    receivedAt: '2026-12-08T12:10:00Z',
+    priority: 'ROUTINE',
+    category: 'CLUB_ACTIVITIES',
+    summary: 'Optional Robotics Club open lab meetup on ROS2 and LiDAR this Friday.',
+    reason: 'Informational club activity invitation with no mandatory academic action.',
+    requiredAction: '',
+    deadline: '',
+    deadlineTask: '',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.96,
+    userCorrected: false,
+    isRead: false,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_club_16',
+    ownerId: 'demo_user',
+    senderName: 'Literary & Debating Society',
+    sender: 'litclub@university.edu',
+    subject: 'Monthly Poetry Slam & Acoustic Open Mic Under the Banyan Amphitheatre',
+    preview: 'Take a break from exam prep and enjoy live acoustic sets and spoken word performances.',
+    body: `Hello everyone!
+
+Need a breather before finals week kicks in? Come unwind at our monthly Open Mic & Poetry Slam at the Student Activity Center Amphitheatre. Free chai for all attendees!
+
+Warmly,
+Literary & Debating Society`,
+    receivedAt: '2026-12-07T19:00:00Z',
+    priority: 'ROUTINE',
+    category: 'CLUB_ACTIVITIES',
+    summary: 'Informal student open mic and poetry evening at the amphitheatre.',
+    reason: 'Routine social club announcement.',
+    requiredAction: '',
+    deadline: '',
+    deadlineTask: '',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.97,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_survey_17',
+    ownerId: 'demo_user',
+    senderName: 'Campus Dining & Hospitality Committee',
+    sender: 'dining.feedback@university.edu',
+    subject: '2-Minute Student Survey: Winter Menu Preferences for Hostel Mess & Food Court',
+    preview: 'Help us pick new breakfast and dinner items for the upcoming winter menu rotation.',
+    body: `Dear Residents,
+
+We are refreshing the hostel dining hall menu for January. If you have two minutes, let us know which regional dishes and healthy evening snacks you would like added.
+
+Thanks for your feedback!
+Campus Dining Committee`,
+    receivedAt: '2026-12-08T10:05:00Z',
+    priority: 'ROUTINE',
+    category: 'SURVEYS',
+    summary: 'Optional 2-minute feedback survey on hostel dining hall winter menu.',
+    reason: 'Non-mandatory campus dining preference survey.',
+    requiredAction: '',
+    deadline: '',
+    deadlineTask: '',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.98,
+    userCorrected: false,
+    isRead: false,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_survey_18',
+    ownerId: 'demo_user',
+    senderName: 'Campus Sustainability Taskforce',
+    sender: 'green.campus@university.edu',
+    subject: 'Campus Bicycle Share & E-Shuttle Commute Experience Survey',
+    preview: 'Share your thoughts on shuttle frequency between North Hostel and Academic Block C.',
+    body: `Hello Campus Community,
+
+We are evaluating electric shuttle bus timings between the residential zone and academic blocks. Feel free to fill out our voluntary commuter survey whenever convenient.
+
+Campus Sustainability Taskforce`,
+    receivedAt: '2026-12-05T14:20:00Z',
+    priority: 'ROUTINE',
+    category: 'SURVEYS',
+    summary: 'Voluntary survey regarding campus electric shuttle and bicycle share usage.',
+    reason: 'General optional commuter questionnaire.',
+    requiredAction: '',
+    deadline: '',
+    deadlineTask: '',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.97,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_event_19',
+    ownerId: 'demo_user',
+    senderName: 'Department of Physics & Astrophysics',
+    sender: 'physics.seminars@university.edu',
+    subject: 'Guest Colloquium: Quantum Error Correction with Superconducting Qubits',
+    preview: 'Public lecture by Prof. Elena Rostova in Raman Auditorium – open to all departments.',
+    body: `Dear All,
+
+You are cordially invited to this week's Physics Department Colloquium on "Scaling Fault-Tolerant Quantum Error Correction" in Raman Auditorium at 4:00 PM. Refreshments will be served at 3:45 PM.
+
+All faculty and students are welcome.`,
+    receivedAt: '2026-12-07T08:50:00Z',
+    priority: 'ROUTINE',
+    category: 'EVENTS',
+    summary: 'Public guest colloquium on quantum error correction in Raman Auditorium.',
+    reason: 'General campus seminar invitation with no required registration or deadline.',
+    requiredAction: '',
+    deadline: '',
+    deadlineTask: '',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.94,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_gen_20',
+    ownerId: 'demo_user',
+    senderName: 'Campus Facilities & Estate Maintenance',
+    sender: 'estate@university.edu',
+    subject: 'Scheduled Solar Inverter Maintenance at Sports Complex on Sunday Morning',
+    preview: 'Brief 20-minute power switchover to backup generators between 6:30 AM and 6:50 AM.',
+    body: `Dear Residents,
+
+Routine preventive maintenance on the rooftop solar inverters at the Indoor Sports Complex will take place this Sunday between 6:30 AM and 6:50 AM. Backup generators will remain active.
+
+Estate Maintenance Office`,
+    receivedAt: '2026-12-06T11:00:00Z',
+    priority: 'ROUTINE',
+    category: 'GENERAL_ANNOUNCEMENTS',
+    summary: 'Routine 20-minute solar inverter maintenance notice for the Sports Complex.',
+    reason: 'Informational facilities notice requiring no student action.',
+    requiredAction: '',
+    deadline: '',
+    deadlineTask: '',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.99,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_gen_21',
+    ownerId: 'demo_user',
+    senderName: 'University Health & Wellness Center',
+    sender: 'wellness@university.edu',
+    subject: 'Winter Exam Season Wellness Tips & Extended 24/7 Counseling Helpline Hours',
+    preview: 'Stay hydrated, prioritize sleep, and reach out to our campus wellness counselors anytime.',
+    body: `Dear Students,
+
+As end-semester exams approach, remember to take care of your physical and mental well-being. The Campus Wellness Center is operating extended hours, and confidential drop-in sessions are available daily.
+
+Wishing you a calm and productive exam season!
+University Wellness Team`,
+    receivedAt: '2026-12-08T06:45:00Z',
+    priority: 'ROUTINE',
+    category: 'GENERAL_ANNOUNCEMENTS',
+    summary: 'Informational wellness reminder and counseling center hours for exam season.',
+    reason: 'General supportive campus announcement with no deadline.',
+    requiredAction: '',
+    deadline: '',
+    deadlineTask: '',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.96,
+    userCorrected: false,
+    isRead: true,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: false,
+    reminder12h: false,
+    reminder1h: false,
+  },
+  {
+    id: 'email_fee_22',
+    ownerId: 'demo_user',
+    senderName: 'Scholarship & Financial Aid Cell',
+    sender: 'scholarships@university.edu',
+    subject: 'Merit-cum-Means Scholarship Renewal Verification – Submit Income Certificate by 19 Dec',
+    preview: 'Annual document verification for students receiving tuition waiver scholarships.',
+    body: `Dear Scholarship Recipient,
+
+If you are currently enrolled under the Merit-cum-Means Tuition Waiver scheme, please upload your signed parental income certificate and Fall semester attendance record on the Scholarship Portal by 19 December 2026 at 5:00 PM.
+
+Scholarship Cell`,
+    receivedAt: '2026-12-07T16:15:00Z',
+    priority: 'IMPORTANT',
+    category: 'FEES_AND_ADMIN',
+    summary: 'Merit-cum-Means scholarship renewal document verification closes on 19 December.',
+    reason: 'Administrative financial aid verification with an explicit document submission deadline.',
+    requiredAction: 'Upload income certificate and attendance sheet on the Scholarship Portal.',
+    deadline: '2026-12-19T17:00:00',
+    deadlineTask: 'Scholarship Renewal Document Verification',
+    deadlineUncertain: false,
+    deadlineConfirmed: true,
+    isCompleted: false,
+    confidence: 0.94,
+    userCorrected: false,
+    isRead: false,
+    isPinned: false,
+    snoozedUntil: '',
+    reminder24h: true,
+    reminder12h: false,
+    reminder1h: false,
+  },
+];

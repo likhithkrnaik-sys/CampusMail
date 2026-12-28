@@ -1,0 +1,235 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 4.1: Global Safety Net (Default-Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Hardened Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Entity 1 Validation Blueprint: CampusEmail
+    function isValidCampusEmail(data) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'senderName', 'sender', 'subject', 'preview', 'body',
+        'receivedAt', 'priority', 'category', 'summary', 'reason', 'requiredAction',
+        'deadline', 'deadlineTask', 'deadlineUncertain', 'deadlineConfirmed',
+        'isCompleted', 'confidence', 'userCorrected', 'isRead', 'isPinned',
+        'snoozedUntil', 'reminder24h', 'reminder12h', 'reminder1h', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'ownerId', 'senderName', 'sender', 'subject', 'preview', 'body',
+        'receivedAt', 'priority', 'category', 'summary', 'reason', 'requiredAction',
+        'deadline', 'deadlineTask', 'deadlineUncertain', 'deadlineConfirmed',
+        'isCompleted', 'confidence', 'userCorrected', 'isRead', 'isPinned',
+        'snoozedUntil', 'reminder24h', 'reminder12h', 'reminder1h', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.ownerId) &&
+      data.ownerId == request.auth.uid &&
+      data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 200 &&
+      data.sender is string && data.sender.size() >= 1 && data.sender.size() <= 256 &&
+      data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 500 &&
+      data.preview is string && data.preview.size() <= 1000 &&
+      data.body is string && data.body.size() >= 1 && data.body.size() <= 20000 &&
+      data.receivedAt is string && data.receivedAt.size() >= 1 && data.receivedAt.size() <= 64 &&
+      data.priority is string && data.priority.size() >= 6 && data.priority.size() <= 32 &&
+      (data.priority == 'URGENT' || data.priority == 'IMPORTANT' || data.priority == 'ROUTINE') &&
+      data.category is string && data.category.size() >= 4 && data.category.size() <= 64 &&
+      (
+        data.category == 'ACADEMIC_NOTICES' ||
+        data.category == 'EXAMINATIONS' ||
+        data.category == 'ASSIGNMENTS' ||
+        data.category == 'PLACEMENT' ||
+        data.category == 'INTERNSHIP' ||
+        data.category == 'CLUB_ACTIVITIES' ||
+        data.category == 'EVENTS' ||
+        data.category == 'FEES_AND_ADMIN' ||
+        data.category == 'SURVEYS' ||
+        data.category == 'GENERAL_ANNOUNCEMENTS'
+      ) &&
+      data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 1000 &&
+      data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 1000 &&
+      data.requiredAction is string && data.requiredAction.size() <= 1000 &&
+      data.deadline is string && data.deadline.size() <= 64 &&
+      data.deadlineTask is string && data.deadlineTask.size() <= 300 &&
+      data.deadlineUncertain is bool &&
+      data.deadlineConfirmed is bool &&
+      data.isCompleted is bool &&
+      (data.confidence is float || data.confidence is int) && data.confidence >= 0 && data.confidence <= 1 &&
+      data.userCorrected is bool &&
+      data.isRead is bool &&
+      data.isPinned is bool &&
+      data.snoozedUntil is string && data.snoozedUntil.size() <= 64 &&
+      data.reminder24h is bool &&
+      data.reminder12h is bool &&
+      data.reminder1h is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // Entity 2 Validation Blueprint: UserCorrection
+    function isValidUserCorrection(data) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'emailId', 'sender', 'subject',
+        'previousPriority', 'newPriority', 'previousCategory', 'newCategory',
+        'correctedDeadline', 'note', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'ownerId', 'emailId', 'sender', 'subject',
+        'previousPriority', 'newPriority', 'previousCategory', 'newCategory',
+        'correctedDeadline', 'note', 'createdAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.ownerId) &&
+      data.ownerId == request.auth.uid &&
+      isValidId(data.emailId) &&
+      data.sender is string && data.sender.size() >= 1 && data.sender.size() <= 256 &&
+      data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 500 &&
+      data.previousPriority is string && data.previousPriority.size() >= 1 && data.previousPriority.size() <= 32 &&
+      data.newPriority is string && data.newPriority.size() >= 1 && data.newPriority.size() <= 32 &&
+      data.previousCategory is string && data.previousCategory.size() >= 1 && data.previousCategory.size() <= 64 &&
+      data.newCategory is string && data.newCategory.size() >= 1 && data.newCategory.size() <= 64 &&
+      data.correctedDeadline is string && data.correctedDeadline.size() <= 64 &&
+      data.note is string && data.note.size() <= 500 &&
+      data.createdAt is timestamp;
+    }
+
+    // Entity 3 Validation Blueprint: UserPreferences
+    function isValidUserPreferences(data) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'reminder24h', 'reminder12h', 'reminder1h',
+        'dailySummaryEnabled', 'dailySummaryTime', 'defaultSort',
+        'seededDemo', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'ownerId', 'reminder24h', 'reminder12h', 'reminder1h',
+        'dailySummaryEnabled', 'dailySummaryTime', 'defaultSort',
+        'seededDemo', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.ownerId) &&
+      data.ownerId == request.auth.uid &&
+      data.reminder24h is bool &&
+      data.reminder12h is bool &&
+      data.reminder1h is bool &&
+      data.dailySummaryEnabled is bool &&
+      data.dailySummaryTime is string && data.dailySummaryTime.size() >= 1 && data.dailySummaryTime.size() <= 16 &&
+      data.defaultSort is string && data.defaultSort.size() >= 8 && data.defaultSort.size() <= 32 &&
+      (data.defaultSort == 'PRIORITY' || data.defaultSort == 'CHRONOLOGICAL') &&
+      data.seededDemo is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // Collection 1: /users/{userId}/emails/{emailId}
+    match /users/{userId}/emails/{emailId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(emailId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(emailId) &&
+        incoming().id == emailId &&
+        isValidCampusEmail(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(emailId) &&
+        resource != null &&
+        isValidCampusEmail(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action 1: User classification, deadline, or status update
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'priority', 'category', 'summary', 'reason', 'requiredAction',
+            'deadline', 'deadlineTask', 'deadlineUncertain', 'deadlineConfirmed',
+            'isCompleted', 'confidence', 'userCorrected', 'isRead', 'isPinned',
+            'snoozedUntil', 'reminder24h', 'reminder12h', 'reminder1h', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(emailId) && existing().ownerId == request.auth.uid;
+    }
+
+    // Collection 2: /users/{userId}/corrections/{correctionId}
+    match /users/{userId}/corrections/{correctionId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(correctionId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(correctionId) &&
+        incoming().id == correctionId &&
+        isValidUserCorrection(incoming()) &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/users/$(userId)/emails/$(incoming().emailId));
+
+      allow update: if false;
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(correctionId) && existing().ownerId == request.auth.uid;
+    }
+
+    // Collection 3: /users/{userId}/preferences/{prefId}
+    match /users/{userId}/preferences/{prefId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(prefId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(prefId) &&
+        incoming().id == prefId &&
+        isValidUserPreferences(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(prefId) &&
+        isValidUserPreferences(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'reminder24h', 'reminder12h', 'reminder1h',
+            'dailySummaryEnabled', 'dailySummaryTime', 'defaultSort',
+            'seededDemo', 'updatedAt'
+          ])
+        );
+
+      allow delete: if false;
+    }
+  }
+}

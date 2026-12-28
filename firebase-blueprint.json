@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "CampusEmail": {
+      "title": "CampusEmail",
+      "description": "Represents a classified college email with extracted deadlines, AI reasoning, and user correction state.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sender": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "preview": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "receivedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["URGENT", "IMPORTANT", "ROUTINE"],
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "ACADEMIC_NOTICES",
+            "EXAMINATIONS",
+            "ASSIGNMENTS",
+            "PLACEMENT",
+            "INTERNSHIP",
+            "CLUB_ACTIVITIES",
+            "EVENTS",
+            "FEES_AND_ADMIN",
+            "SURVEYS",
+            "GENERAL_ANNOUNCEMENTS"
+          ],
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "requiredAction": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "deadline": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "deadlineTask": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "deadlineUncertain": {
+          "type": "boolean"
+        },
+        "deadlineConfirmed": {
+          "type": "boolean"
+        },
+        "isCompleted": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "userCorrected": {
+          "type": "boolean"
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "isPinned": {
+          "type": "boolean"
+        },
+        "snoozedUntil": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "reminder24h": {
+          "type": "boolean"
+        },
+        "reminder12h": {
+          "type": "boolean"
+        },
+        "reminder1h": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "senderName",
+        "sender",
+        "subject",
+        "preview",
+        "body",
+        "receivedAt",
+        "priority",
+        "category",
+        "summary",
+        "reason",
+        "requiredAction",
+        "deadline",
+        "deadlineTask",
+        "deadlineUncertain",
+        "deadlineConfirmed",
+        "isCompleted",
+        "confidence",
+        "userCorrected",
+        "isRead",
+        "isPinned",
+        "snoozedUntil",
+        "reminder24h",
+        "reminder12h",
+        "reminder1h",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserCorrection": {
+      "title": "UserCorrection",
+      "description": "Records user overrides on AI email classification or deadline extraction for future feedback.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "emailId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sender": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "previousPriority": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "newPriority": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "previousCategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "newCategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "correctedDeadline": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "emailId",
+        "sender",
+        "subject",
+        "previousPriority",
+        "newPriority",
+        "previousCategory",
+        "newCategory",
+        "correctedDeadline",
+        "note",
+        "createdAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Stores user reminder intervals, daily summary settings, and demo seeding state.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reminder24h": {
+          "type": "boolean"
+        },
+        "reminder12h": {
+          "type": "boolean"
+        },
+        "reminder1h": {
+          "type": "boolean"
+        },
+        "dailySummaryEnabled": {
+          "type": "boolean"
+        },
+        "dailySummaryTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "defaultSort": {
+          "type": "string",
+          "enum": ["PRIORITY", "CHRONOLOGICAL"],
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "seededDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "reminder24h",
+        "reminder12h",
+        "reminder1h",
+        "dailySummaryEnabled",
+        "dailySummaryTime",
+        "defaultSort",
+        "seededDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/emails/{emailId}": {
+      "schema": { "$ref": "#/entities/CampusEmail" },
+      "description": "Per-user college emails classified by priority and category with deadlines."
+    },
+    "/users/{userId}/corrections/{correctionId}": {
+      "schema": { "$ref": "#/entities/UserCorrection" },
+      "description": "Per-user classification and deadline corrections used as AI feedback."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Per-user reminder, sorting, and daily summary preferences."
+    }
+  }
+}
